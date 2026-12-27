@@ -32,4 +32,4 @@ Angular → `/api/chat` → agent loop → Gemini picks a tool → server runs i
 - Show TXN-201 (belongs to another user, so it is refused)
 
 ## Limitations
-No real login or rate limiting, unconfirmed tickets are lost on restart, and AI answers can be wrong.
+AI answers can be wrong.
