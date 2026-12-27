@@ -1,0 +1,2 @@
+{ "compilerOptions": { "strict": true, "target": "ES2022", "module": "preserve", "skipLibCheck": true },
+  "angularCompilerOptions": { "strictTemplates": true }, "files": ["src/main.ts"] }

@@ -1,0 +1,38 @@
+<header><h1>Payment Support Agent</h1><span>Demo data only</span></header>
+<div class="layout">
+  <aside>
+    <h2>Your transactions</h2>
+    @for (t of txns(); track t.id) {
+      <button class="txn" (click)="send(box, 'Why is transaction ' + t.id + ' ' + t.status + '?')">
+        <b>{{ t.id }}</b><em [class]="t.status">{{ t.status }}</em>
+        <small>{{ t.type }} · {{ t.payee }} · ₹{{ t.amount }}</small>
+      </button>
+    }
+  </aside>
+  <main>
+    @if (demo()) { <p class="note">Demo mode: no API key, so simple rules are answering.</p> }
+    <section>
+      @if (!messages().length) { <p class="empty">Click a transaction or ask: “How long do refunds take?”</p> }
+      @for (m of messages(); track $index) {
+        <div class="msg" [class.user]="m.role === 'user'">
+          <p>{{ m.text }}</p>
+          @for (s of m.trace; track $index) {
+            <details><summary>🔧 {{ s.tool }}</summary><pre>{{ s.args | json }}
+{{ s.result | json }}</pre></details>
+            @if (s.result.needsConfirmation) {
+              <div class="confirm">
+                <span>{{ s.result.transactionId }}: {{ s.result.issue }}</span>
+                @if (s.done) { <b>{{ s.done }}</b> } @else { <button (click)="confirm(s)">Confirm ticket</button> }
+              </div>
+            }
+          }
+        </div>
+      }
+      @if (busy()) { <p class="empty">Thinking…</p> }
+    </section>
+    <footer>
+      <input #box maxlength="500" placeholder="Ask about a payment" aria-label="Message" (keyup.enter)="send(box)">
+      <button [disabled]="busy()" (click)="send(box)">Send</button>
+    </footer>
+  </main>
+</div>

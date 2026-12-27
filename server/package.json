@@ -1,0 +1,3 @@
+{ "name": "support-agent-server", "private": true, "type": "module",
+  "scripts": { "start": "node index.ts" },
+  "dependencies": { "express": "^5.1.0" } }
