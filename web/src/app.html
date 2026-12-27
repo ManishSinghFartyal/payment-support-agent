@@ -1,7 +1,7 @@
-<header><h1>Payment Support Agent</h1><span>Demo data only</span></header>
+<header><h1>Payment Support Agent</h1><span>Demo data</span></header>
 <div class="layout">
   <aside>
-    <h2>Your transactions</h2>
+    <h2>Your transactions list</h2>
     @for (t of txns(); track t.id) {
       <button class="txn" (click)="send(box, 'Why is transaction ' + t.id + ' ' + t.status + '?')">
         <b>{{ t.id }}</b><em [class]="t.status">{{ t.status }}</em>
